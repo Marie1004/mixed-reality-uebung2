@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from 'three'; // Szene und Kamera werden über die THREE-Bibliothek generiert
 // global scene values
 var btn, gl, glCanvas, camera, scene, renderer, cube;
 
@@ -31,9 +31,13 @@ function loadScene() {
     var material = new THREE.MeshPhongMaterial({color: 0x89CFF0});
     cube = new THREE.Mesh( geometry, material );
     cube.position.y = 0.2;
-    scene.add( cube );
+    scene.add( cube ); // Würfel wird der Szene hinzugefuegt
 
     // setup Three.js WebGL renderer
+    /*
+    Der WebGLRenderer von THREE besitzt ein domElement,
+    das wir zum Body des HTML-Dokuments hinzufuegen koennen.
+    */
     renderer = new THREE.WebGLRenderer({
         canvas: glCanvas,
         context: gl
@@ -44,6 +48,12 @@ function loadScene() {
     document.body.appendChild( renderer.domElement );
 }
 
+/*
+Die init()-Funktion kreiert hier einen Button per HTML-Code,
+eine eigene Klasse gibt es hier nicht,
+es wird aber wieder ein Callback "onRequestSession" im Button angelegt,
+der sehr aehnlich zu dem von den WebXR-Beispielen ist.
+*/
 function init() {
         navigator.xr.isSessionSupported('immersive-ar')
             .then((supported) => {
@@ -78,6 +88,9 @@ function onRequestSession() {
         });
 }
 
+/*
+Auch die Funktion onSessionStarted aehnelt der von den WebXR-Beispielen stark.
+*/
 function onSessionStarted(session) {
     console.log('starting session');
     btn.removeEventListener('click', onRequestSession);
