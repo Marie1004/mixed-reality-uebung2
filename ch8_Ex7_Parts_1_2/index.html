@@ -10,6 +10,7 @@
 </head>
 <body>
     
+    <!-- A-Frame-Szene mit drei Entities: Boden, Würfel und Himmel -->
     <a-scene>
 
         <a-entity geometry="primitive: plane; height: 10; width: 10" rotation="-90 0 0" material="side: double color: #fff"></a-entity>
@@ -17,6 +18,18 @@
         <a-sky color="#87CEEB"></a-sky>
     </a-scene>
 </body>
+
+<!--
+Script, um die Textur auf den Würfel zu laden und anzuwenden.
+
+Das koennte man auch mit registerComponent eleganter loesen,
+doch es zeigt ganz schön das Zusammenspiel von A-Frame und Three.js.
+
+Die Szenenbeschreibung von A-Frame befindet sich naemlich im DOM des HTML-Dokuments.
+Die Entity a-box hat die id "cubrick".
+So kann im Script dann ueber document.querySelector auf den Wuerfel zugegriffen werden und
+dort dann die eingelesene Textur appliziert werden.
+-->
 <script type="text/javascript">
     const texture = new window.THREE.TextureLoader().load(
             'textures/brick_mat.jpg');
